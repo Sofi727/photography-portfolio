@@ -173,6 +173,8 @@ body.proj #page{display:block}
   #lb .ar{top:auto;bottom:8px;transform:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* photo protection */
+img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -236,7 +238,7 @@ body.proj #page{display:block}
       <a href="https://substack.com/" target="_blank" rel="noopener">Substack</a>
       <a href="mailto:sofibazhen@gmail.com">sofibazhen@gmail.com</a>
     </nav>
-    <div class="abs fnote">© 2026 Sofiia Bazhenova · Photography Portfolio</div>
+    <div class="abs fnote">© 2026 Sofiia Bazhenova. All rights reserved.</div>
   </div>
 </footer>
 
@@ -391,6 +393,9 @@ addEventListener('scroll',()=>{if(!qraf)qraf=requestAnimationFrame(qupd)},{passi
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }
+// photo protection: no right-click save or drag on images
+document.addEventListener('contextmenu',e=>{if(e.target.closest('img,#lb'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 </script>
 </body>
 </html>
