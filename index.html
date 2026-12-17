@@ -276,6 +276,9 @@ P[1].row[2]={src:'assets/cafe-hi.jpg',w:1592,h:986};
 const EDG=[[["assets/ed/s1-1.jpg",1800,1118],["assets/ed/s1-2.jpg",1800,1135],["assets/ed/s1-3.jpg",1800,1154],["assets/ed/s1-4.jpg",1800,1178],["assets/ed/s1-5.jpg",1800,1351],["assets/ed/s1-6.jpg",1800,1351],["assets/ed/s1-7.jpg",1800,1351],["assets/ed/s1-8.jpg",1800,1351]],[["assets/ed/s2-1.jpg",1800,1274],["assets/ed/s2-2.jpg",1312,1800],["assets/ed/s2-3.jpg",1800,1318],["assets/ed/s2-4.jpg",1800,1351],["assets/ed/s2-5.jpg",1800,1236],["assets/ed/s2-6.jpg",1800,1351],["assets/ed/s2-7.jpg",1800,1300],["assets/ed/s2-8.jpg",1800,1173]],[["assets/ed/s3-1.jpg",1800,1200],["assets/ed/s3-2.jpg",1800,1200],["assets/ed/s3-3.jpg",1800,1200],["assets/ed/s3-4.jpg",1800,1200]],[["assets/ed/s4-1.jpg",1800,1200],["assets/ed/s4-2.jpg",1800,1200]],[["assets/ed/s5-1.jpg",1800,1200],["assets/ed/s5-2.jpg",1800,1200],["assets/ed/s5-3.jpg",1800,1200],["assets/ed/s5-4.jpg",1800,1200]]];
 P[0].groups=[[5,6,7,8].map(i=>G('editorial')[i]),...EDG.map(g=>g.map(([src,w,h])=>({src,w,h})))];
 P[0].more=P[0].groups.flat();
+const COG=[[["assets/co/s1-1.jpg",1800,1204],["assets/co/s1-2.jpg",1800,1216],["assets/co/s1-3.jpg",1513,1800],["assets/co/s1-4.jpg",1800,1154],["assets/co/s1-5.jpg",1533,1800],["assets/co/s1-6.jpg",1800,1184]],[["assets/co/s2-1.jpg",1351,1800],["assets/co/s2-2.jpg",1351,1800],["assets/co/s2-3.jpg",1800,1351],["assets/co/s2-4.jpg",1800,1351],["assets/co/s2-5.jpg",1351,1800],["assets/co/s2-6.jpg",1351,1800],["assets/co/s2-7.jpg",1800,1351],["assets/co/s2-8.jpg",1800,1351]],[["assets/co/s3-1.jpg",1447,1800],["assets/co/s3-2.jpg",1800,1200],["assets/co/s3-3.jpg",1800,1351]]];
+P[2].groups=COG.map(g=>g.map(([src,w,h])=>({src,w,h})));
+P[2].more=P[2].groups.flat();
 
 /* ---------- hero dots ---------- */
 const dots=$('#dots');
@@ -351,7 +354,7 @@ function renderPage(p){
    <div class="stage ptitle"><img class="abs" src="assets/t-${p.k}.png" alt="${p.label}">${p.sub.map(([t,x])=>`<span class="abs psub fz" style="left:${x/19.2}%">${t}</span>`).join('')}</div>
    <div class="rows">${row(p.row,true)}</div>
    <h3 class="more-h">More from the series</h3>
-   ${p.groups?p.groups.map(g=>`<div class="rows grp">${rows(g,4).map(r=>row(r,r.length>2)).join('')}</div>`).join(''):`<div class="rows">${rows(p.more,per).map(r=>row(r)).join('')}</div>`}
+   ${p.groups?p.groups.map(g=>`<div class="rows grp">${rows(g,Math.ceil(g.length/Math.ceil(g.length/4))).map(r=>row(r,r.length>2)).join('')}</div>`).join(''):`<div class="rows">${rows(p.more,per).map(r=>row(r)).join('')}</div>`}
    <div class="next"><a href="#${pv.k}">⟵ ${pv.label}</a><a href="#${nx.k}">${nx.label} ⟶</a></div>`;
   page.querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>openLb(all,+b.dataset.n)));
 }
