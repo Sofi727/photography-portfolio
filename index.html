@@ -110,6 +110,7 @@ body.proj #page{display:block}
 .row button{flex:var(--ar) 1 0;aspect-ratio:var(--ar);overflow:hidden;cursor:zoom-in}
 .row img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s}
 .row button:hover img{transform:scale(1.025)}
+.grp+.grp{margin-top:4.5vw}
 .more-h{margin:7vw 2.4vw 1.6vw;font-size:clamp(15px,1.4vw,26px);color:var(--grey);font-weight:400}
 .next{display:flex;justify-content:space-between;gap:20px;margin:7vw 2.4vw 5vw;padding-top:24px;border-top:1px solid #e3ebf3;font-size:clamp(16px,1.5vw,28px)}
 .next a{text-decoration:none;color:var(--grey);transition:color .4s}
@@ -169,6 +170,7 @@ body.proj #page{display:block}
   .row{flex-direction:column}
   .row button{flex:none;width:100%}
   .rows,.row{gap:8px}
+  .grp+.grp{margin-top:36px}
   #lb img{max-width:94vw;border-radius:10px}
   #lb .ar{top:auto;bottom:8px;transform:none}
 }
@@ -270,6 +272,10 @@ const R=k=>D.m['p-'+k].map((b,i)=>({src:`assets/p-${k}-${i}.jpg`,w:sz(b)[0],h:sz
 const extra={editorial:[3,4,5,6,7,8],street:[0,1,2,3,4],colour:[0,5],conceptual:[3,4,5]};
 P.forEach(p=>{p.row=R(p.k);p.more=extra[p.k].map(i=>G(p.k)[i]);});
 P[1].row[2]={src:'assets/cafe-hi.jpg',w:1592,h:986};
+// editorial "more from the series": one group per photoshoot, each starting on a new line
+const EDG=[[["assets/ed/s1-1.jpg",1800,1118],["assets/ed/s1-2.jpg",1800,1135],["assets/ed/s1-3.jpg",1800,1154],["assets/ed/s1-4.jpg",1800,1178],["assets/ed/s1-5.jpg",1800,1351],["assets/ed/s1-6.jpg",1800,1351],["assets/ed/s1-7.jpg",1800,1351],["assets/ed/s1-8.jpg",1800,1351]],[["assets/ed/s2-1.jpg",1800,1274],["assets/ed/s2-2.jpg",1312,1800],["assets/ed/s2-3.jpg",1800,1318],["assets/ed/s2-4.jpg",1800,1351],["assets/ed/s2-5.jpg",1800,1236],["assets/ed/s2-6.jpg",1800,1351],["assets/ed/s2-7.jpg",1800,1300],["assets/ed/s2-8.jpg",1800,1173]],[["assets/ed/s3-1.jpg",1800,1200],["assets/ed/s3-2.jpg",1800,1200],["assets/ed/s3-3.jpg",1800,1200],["assets/ed/s3-4.jpg",1800,1200]],[["assets/ed/s4-1.jpg",1800,1200],["assets/ed/s4-2.jpg",1800,1200]],[["assets/ed/s5-1.jpg",1800,1200],["assets/ed/s5-2.jpg",1800,1200],["assets/ed/s5-3.jpg",1800,1200],["assets/ed/s5-4.jpg",1800,1200]]];
+P[0].groups=[[5,6,7,8].map(i=>G('editorial')[i]),...EDG.map(g=>g.map(([src,w,h])=>({src,w,h})))];
+P[0].more=P[0].groups.flat();
 
 /* ---------- hero dots ---------- */
 const dots=$('#dots');
@@ -339,13 +345,13 @@ function renderPage(p){
   const idx=P.indexOf(p),nx=P[(idx+1)%P.length],pv=P[(idx+P.length-1)%P.length];
   const all=[...p.row,...p.more];
   let n=0;const per=p.more.length==2?2:3;
-  const row=(r,full)=>`<div class="row">${r.map(g=>`<button data-n="${n++}" style="--ar:${(g.w/g.h).toFixed(4)}" aria-label="View photo"><img src="${g.src}" alt="${p.label} photograph"></button>`).join('')}${!full&&r.length<per?`<i class="sp" style="flex:${(1.5*(per-r.length)).toFixed(2)} 1 0"></i>`:''}</div>`;
+  const row=(r,full)=>`<div class="row">${r.map(g=>`<button data-n="${n++}" style="--ar:${(g.w/g.h).toFixed(4)}" aria-label="View photo"><img src="${g.src}" alt="${p.label} photograph" loading="lazy"></button>`).join('')}${!full&&r.length<per?`<i class="sp" style="flex:${(1.5*(per-r.length)).toFixed(2)} 1 0"></i>`:''}</div>`;
   page.innerHTML=`
    <nav class="pnav"><a href="#work">⟵ Back to work</a><a href="#hero">Sofiia Bazhenova</a></nav>
    <div class="stage ptitle"><img class="abs" src="assets/t-${p.k}.png" alt="${p.label}">${p.sub.map(([t,x])=>`<span class="abs psub fz" style="left:${x/19.2}%">${t}</span>`).join('')}</div>
    <div class="rows">${row(p.row,true)}</div>
    <h3 class="more-h">More from the series</h3>
-   <div class="rows">${rows(p.more,per).map(r=>row(r)).join('')}</div>
+   ${p.groups?p.groups.map(g=>`<div class="rows grp">${rows(g,4).map(r=>row(r,r.length>2)).join('')}</div>`).join(''):`<div class="rows">${rows(p.more,per).map(r=>row(r)).join('')}</div>`}
    <div class="next"><a href="#${pv.k}">⟵ ${pv.label}</a><a href="#${nx.k}">${nx.label} ⟶</a></div>`;
   page.querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>openLb(all,+b.dataset.n)));
 }
