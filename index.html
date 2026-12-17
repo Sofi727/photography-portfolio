@@ -283,6 +283,8 @@ const STG=[[["assets/st/s1-1.jpg",1800,1117],["assets/st/s1-2.jpg",1203,1800],["
 STG[1].unshift(G('street')[3]);
 P[1].groups=STG;
 P[1].more=P[1].groups.flat();
+P[3].groups=[...[[["assets/cn/s1-1.jpg",1800,1149],["assets/cn/s1-2.jpg",1800,1351],["assets/cn/s1-3.jpg",1315,1800],["assets/cn/s1-4.jpg",1328,1800],["assets/cn/s1-5.jpg",1800,1351]],[["assets/cn/s2-1.jpg",1800,1189],["assets/cn/s2-2.jpg",1800,1351],["assets/cn/s2-3.jpg",1800,1351],["assets/cn/s2-4.jpg",1800,1351],["assets/cn/s2-5.jpg",1800,1351],["assets/cn/s2-6.jpg",1800,1427],["assets/cn/s2-7.jpg",1800,1351],["assets/cn/s2-8.jpg",1800,1351]],[["assets/cn/s3-1.jpg",1800,1200],["assets/cn/s3-2.jpg",1800,1200],["assets/cn/s3-3.jpg",1800,1200],["assets/cn/s3-4.jpg",1800,1200],["assets/cn/s3-5.jpg",1800,1200]]].map(g=>g.map(([src,w,h])=>({src,w,h}))),[G('conceptual')[4]]];
+P[3].more=P[3].groups.flat();
 
 /* ---------- hero dots ---------- */
 const dots=$('#dots');
